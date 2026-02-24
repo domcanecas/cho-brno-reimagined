@@ -12,7 +12,7 @@ const Index = () => {
       <Navbar />
 
       {/* Hero - Oblastní setkání */}
-      <section id="setkani" className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden bg-gradient-to-br from-[#C87D5C] via-[#E8B4A0] to-[#D4A088]">
+      <section id="setkani" className="relative pt-44 pb-16 md:pt-52 md:pb-24 overflow-hidden bg-gradient-to-br from-[#C87D5C] via-[#E8B4A0] to-[#D4A088]">
         {/* Background text */}
         <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none">
           <span className="text-[8rem] md:text-[16rem] lg:text-[20rem] font-bold text-white/10 whitespace-nowrap select-none tracking-wider">
