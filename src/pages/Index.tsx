@@ -3,8 +3,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Calendar, Heart, MapPin, Clock, Flame, Handshake, Car, Coffee, Church, Music, BookOpen, MessageSquare, Sparkles, FileImage } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import letakAsset from "@/assets/cho-horis-2027.jpg.asset.json";
-import qrKodAsset from "@/assets/qr-platba-2027.jpeg.asset.json";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
@@ -12,16 +10,13 @@ const Index = () => {
 
       {/* Hero - Oblastní setkání */}
       <section id="setkani" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-hero">
-        {/* Background text */}
-        <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none">
-          <span className="text-[8rem] md:text-[16rem] lg:text-[20rem] font-motto font-bold text-hero-foreground/[0.07] whitespace-nowrap select-none tracking-wider">
-            Hoříš?
-          </span>
-        </div>
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="animate-fade-in text-hero-foreground">
+            <div className="relative min-w-0 pt-20 md:pt-28 animate-fade-in text-hero-foreground">
+              <span aria-hidden="true" className="absolute top-0 left-0 font-motto text-7xl md:text-8xl font-bold leading-none text-hero-foreground/15 select-none pointer-events-none">
+                Hoříš?
+              </span>
               <div className="inline-block bg-hero-foreground/10 border border-hero-foreground/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-medium mb-4">
                 Pozvání
               </div>
@@ -70,12 +65,12 @@ const Index = () => {
               </Button>
             </div>
 
-            <div className="relative animate-slide-in-right">
-              <div className="rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative min-w-0 flex justify-center animate-slide-in-right">
+              <div className="rounded-2xl overflow-hidden shadow-2xl max-w-full">
                 <img 
-                  src={letakAsset.url} 
+                  src="/images/cho-horis-2027.jpg"
                   alt="Leták oblastního setkání CHO – Hoříš?" 
-                  className="w-full h-full object-contain"
+                  className="block w-auto max-w-full h-auto max-h-[660px] object-contain"
                 />
               </div>
             </div>
@@ -321,7 +316,7 @@ const Index = () => {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
-                <a href={letakAsset.url} target="_blank" rel="noopener noreferrer">
+                <a href="/downloads/plakat-cho-brno-2027.pdf" target="_blank" rel="noopener noreferrer">
                   <FileImage className="mr-2" size={20} />
                   Plakát
                 </a>
@@ -381,9 +376,9 @@ const Index = () => {
                 <div className="pt-4 flex justify-center">
                   <div className="bg-muted/30 p-6 rounded-lg">
                     <img 
-                      src={qrKodAsset.url} 
+                      src="/images/qr-platba-2027.jpeg"
                       alt="QR kód pro platbu" 
-                      className="w-56 h-56"
+                      className="w-56 max-w-full h-auto aspect-square"
                     />
                     <p className="text-center text-sm text-muted-foreground mt-3">QR Platba</p>
                   </div>
