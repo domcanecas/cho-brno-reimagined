@@ -13,7 +13,15 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Manrope", "sans-serif"],
+        motto: ["Caveat", "cursive"],
+      },
       colors: {
+        "hero-foreground": "hsl(var(--hero-foreground))",
+        quote: "hsl(var(--quote))",
+        "section-soft": "hsl(var(--section-soft))",
+        "section-alt": "hsl(var(--section-alt))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

@@ -8,8 +8,8 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 20% 15%;
+    --background: 40 35% 99%;
+    --foreground: 222 38% 22%;
 
     --card: 0 0% 100%;
     --card-foreground: 222 20% 15%;
@@ -17,32 +17,35 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222 20% 15%;
 
-    /* Warm coral/orange as primary - energetic and welcoming */
-    --primary: 16 90% 58%;
+    /* Deep blue and lamplight gold from the event flyer. */
+    --primary: 222 43% 28%;
     --primary-foreground: 0 0% 100%;
     
-    /* Soft teal/blue for trust and calm */
-    --secondary: 195 65% 48%;
+    --secondary: 155 30% 33%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 30% 96%;
-    --muted-foreground: 222 15% 50%;
+    --muted: 218 30% 95%;
+    --muted-foreground: 222 18% 43%;
 
-    --accent: 40 95% 65%;
-    --accent-foreground: 222 20% 15%;
+    --accent: 38 95% 69%;
+    --accent-foreground: 222 45% 20%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 214 25% 90%;
     --input: 214 25% 90%;
-    --ring: 16 90% 58%;
+    --ring: 222 43% 28%;
 
     --radius: 0.75rem;
     
     /* Custom design tokens */
-    --gradient-warm: linear-gradient(135deg, hsl(16 90% 58%), hsl(30 95% 60%));
-    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 30% 98%));
+    --hero-foreground: 40 40% 97%;
+    --quote: 222 45% 19%;
+    --section-soft: 40 50% 94%;
+    --section-alt: 217 28% 93%;
+    --gradient-warm: linear-gradient(135deg, hsl(222 43% 28%), hsl(155 30% 33%));
+    --gradient-hero: radial-gradient(ellipse at 10% 15%, hsl(218 42% 37% / 0.6), transparent 65%), linear-gradient(135deg, hsl(222 43% 28%), hsl(224 45% 22%));
     --shadow-soft: 0 4px 20px -4px hsl(222 20% 15% / 0.08);
     --shadow-medium: 0 8px 30px -6px hsl(222 20% 15% / 0.12);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -74,10 +77,10 @@ All colors MUST be HSL.
     --popover: 222 25% 12%;
     --popover-foreground: 210 30% 96%;
 
-    --primary: 16 90% 58%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 38 95% 69%;
+    --primary-foreground: 222 45% 20%;
 
-    --secondary: 195 65% 48%;
+    --secondary: 155 30% 40%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 222 20% 18%;
@@ -91,7 +94,9 @@ All colors MUST be HSL.
 
     --border: 222 20% 20%;
     --input: 222 20% 20%;
-    --ring: 16 90% 58%;
+    --ring: 38 95% 69%;
+    --section-soft: 222 25% 13%;
+    --section-alt: 222 25% 15%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -109,6 +114,18 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

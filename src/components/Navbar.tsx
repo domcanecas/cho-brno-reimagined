@@ -32,7 +32,7 @@ const Navbar = () => {
             <span className="text-xl font-bold text-primary">CHO Brno</span>
 
             {/* Desktop Navigation - full menu visible */}
-            <div className="hidden md:flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-4">
               {navItems.map((item) => (
                 <button
                   key={item.id}
@@ -45,24 +45,26 @@ const Navbar = () => {
               <Button 
                 size="sm" 
                 className="bg-primary hover:bg-primary/90"
-                onClick={() => window.open('https://forms.gle/KsXj9CqJrp5KUgdX8', '_blank')}
+                asChild
               >
-                Registrace
+                <a href="https://forms.gle/9oUCGNEfRxjXsZNF7" target="_blank" rel="noopener noreferrer">Registrace</a>
               </Button>
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center gap-4">
+            <div className="lg:hidden flex items-center gap-4">
               <Button 
                 size="sm" 
                 className="bg-primary hover:bg-primary/90"
-                onClick={() => window.open('https://forms.gle/KsXj9CqJrp5KUgdX8', '_blank')}
+                asChild
               >
-                Registrace
+                <a href="https://forms.gle/9oUCGNEfRxjXsZNF7" target="_blank" rel="noopener noreferrer">Registrace</a>
               </Button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-foreground"
+                aria-label={mobileMenuOpen ? "Zavřít nabídku" : "Otevřít nabídku"}
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -71,7 +73,7 @@ const Navbar = () => {
 
           {/* Mobile Navigation Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden py-4 animate-fade-in">
+            <div className="lg:hidden py-4 animate-fade-in">
               <div className="flex flex-col gap-4">
                 {navItems.map((item) => (
                   <button
@@ -88,16 +90,6 @@ const Navbar = () => {
         </div>
       </nav>
       
-      {/* Upozornění */}
-      <div className="bg-[#5C4A42] text-white border-b border-[#4a3a33]">
-        <div className="container mx-auto px-4 py-3">
-          <div className="text-center text-sm md:text-base leading-relaxed space-y-1">
-            <p className="font-semibold">Přihlašování na oblastní setkání již bylo ukončeno.</p>
-            <p>Z důvodu omezené kapacity není letos možné přijít na setkání bez přihlášení. Děkujeme za pochopení.</p>
-            <p className="italic">Prosíme o vaši modlitbu za sobotní setkání a připojte se tak k nám na dálku.</p>
-          </div>
-        </div>
-      </div>
     </div>
   );
 };

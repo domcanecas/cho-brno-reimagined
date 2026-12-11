@@ -1,36 +1,35 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, Heart, Users, MapPin, Clock, FileText, Image, Flame, Handshake, Car, Coffee, Church, Mail, Music, BookOpen, MessageSquare, Sparkles, FileImage } from "lucide-react";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { Calendar, Heart, MapPin, Clock, Flame, Handshake, Car, Coffee, Church, Music, BookOpen, MessageSquare, Sparkles, FileImage } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import letakImage from "@/assets/cho-letak.jpg";
-import qrKodImage from "@/assets/qr-kod.png";
+import letakAsset from "@/assets/cho-horis-2027.jpg.asset.json";
+import qrKodAsset from "@/assets/qr-platba-2027.jpeg.asset.json";
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
       {/* Hero - Oblastní setkání */}
-      <section id="setkani" className="relative pt-44 pb-16 md:pt-52 md:pb-24 overflow-hidden bg-gradient-to-br from-[#C87D5C] via-[#E8B4A0] to-[#D4A088]">
+      <section id="setkani" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-hero">
         {/* Background text */}
         <div className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none">
-          <span className="text-[8rem] md:text-[16rem] lg:text-[20rem] font-bold text-white/10 whitespace-nowrap select-none tracking-wider">
-            NESTYĎ SE
+          <span className="text-[8rem] md:text-[16rem] lg:text-[20rem] font-motto font-bold text-hero-foreground/[0.07] whitespace-nowrap select-none tracking-wider">
+            Hoříš?
           </span>
         </div>
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="animate-fade-in text-white">
-              <div className="inline-block bg-white/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-medium mb-4">
+            <div className="animate-fade-in text-hero-foreground">
+              <div className="inline-block bg-hero-foreground/10 border border-hero-foreground/20 backdrop-blur-sm rounded-full px-4 py-2 text-sm font-medium mb-4">
                 Pozvání
               </div>
               <h1 className="text-4xl md:text-6xl font-bold mb-4 leading-tight">
                 Oblastní setkání CHO
               </h1>
-              <p className="text-3xl md:text-5xl font-bold mb-8">
-                28. 2. 2026
+              <p className="text-3xl md:text-5xl font-bold mb-8 text-accent">
+                27. 2. 2027
               </p>
 
               <div className="space-y-4 mb-8 text-lg">
@@ -38,15 +37,15 @@ const Index = () => {
                   <MapPin className="w-6 h-6 flex-shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold">Místo konání:</p>
-                    <p>Blansko Katolický dům</p>
-                    <p>Komenského 15, 678 01 Blansko</p>
+                    <p>Církevní střední zdravotnická škola Grohova Brno</p>
+                    <p>Grohova 14/16, 602 00 Brno-střed</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="w-6 h-6 flex-shrink-0 mt-1" />
                   <div>
                     <p className="font-semibold">Čas:</p>
-                    <p>9:30 – 18:00</p>
+                    <p>9:00 – 18:00</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -64,19 +63,19 @@ const Index = () => {
 
               <Button 
                 size="lg" 
-                className="bg-white text-[#C87D5C] hover:bg-white/90 shadow-lg text-lg px-8 py-6"
-                onClick={() => window.open('https://forms.gle/KsXj9CqJrp5KUgdX8', '_blank')}
+                className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-lg text-lg px-8 py-6"
+                asChild
               >
-                Registrovat se nyní
+                <a href="https://forms.gle/9oUCGNEfRxjXsZNF7" target="_blank" rel="noopener noreferrer">Registrovat se nyní</a>
               </Button>
             </div>
 
             <div className="relative animate-slide-in-right">
               <div className="rounded-2xl overflow-hidden shadow-2xl">
                 <img 
-                  src={letakImage} 
-                  alt="Leták oblastního setkání CHO - Nestyď se" 
-                  className="w-full h-full object-cover"
+                  src={letakAsset.url} 
+                  alt="Leták oblastního setkání CHO – Hoříš?" 
+                  className="w-full h-full object-contain"
                 />
               </div>
             </div>
@@ -85,14 +84,13 @@ const Index = () => {
       </section>
 
       {/* Citát */}
-      <section className="py-12 md:py-16 bg-[#5C4A42] text-white">
+      <section className="py-12 md:py-16 bg-quote text-hero-foreground">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
-            <blockquote className="text-xl md:text-2xl leading-relaxed italic">
-              <p className="mb-4">Milovaný...</p>
-              <p className="mb-4">rozněcuj oheň Božího daru ... ducha síly, lásky a rozvahy.</p>
-              <p className="mb-6">Nestyď se vydávat svědectví o našem Pánu.</p>
-              <cite className="text-lg not-italic text-white/80 font-medium">2 Tim 1,6-8</cite>
+            <blockquote className="font-motto text-3xl md:text-4xl leading-relaxed">
+              <p className="mb-2 text-accent">Přiblížilo se Boží království.</p>
+              <p className="mb-6">Vaše lampy ať hoří.</p>
+              <cite className="font-sans text-lg not-italic text-hero-foreground/80 font-medium">Lk 12,35–36</cite>
             </blockquote>
           </div>
         </div>
@@ -108,12 +106,12 @@ const Index = () => {
             <div className="space-y-0">
               {[
                 { icon: Music, text: "Modlitba chval" },
-                { icon: BookOpen, text: "Katecheze na 2 Tim 1,6-8" },
+                { icon: BookOpen, text: "Katecheze" },
                 { icon: Church, text: "Mše svatá" },
                 { icon: Coffee, text: "Oběd" },
                 { icon: MessageSquare, text: "Info okénko" },
-                { icon: Handshake, text: "Praktický blok: Jak vydat svědectví" },
-                { icon: Sparkles, text: "Modlitba \"Rozněcuj oheň božího daru\"" },
+                { icon: Handshake, text: "Workshopy a skupinky" },
+                { icon: Sparkles, text: "Modlitba za vylití" },
               ].map((item, index) => (
                 <div 
                   key={index} 
@@ -134,22 +132,23 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-8">
             {/* Mapa */}
-            <div className="rounded-2xl overflow-hidden shadow-medium md:min-h-full">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2612.8!2d16.6444!3d49.3628!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4712f3e8b8b8b8b8%3A0x8b8b8b8b8b8b8b8!2sKomenského%2015%2C%20678%2001%20Blansko!5e0!3m2!1scs!2scz!4v1234567890"
+            <div className="relative rounded-2xl overflow-hidden shadow-medium min-h-[350px]">
+              <iframe
+                src="https://maps.google.com/maps?q=Grohova%2014%2F16%2C%20602%2000%20Brno&output=embed&hl=cs"
                 width="100%"
                 height="100%"
-                style={{ border: 0, minHeight: '350px' }}
+                style={{ border: 0 }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Mapa místa konání"
-                className="h-full"
+                className="absolute inset-0 h-full w-full"
               />
+              <a href="https://maps.app.goo.gl/BSxN1ZioaE8pVqWB6" target="_blank" rel="noopener noreferrer" className="absolute bottom-4 left-4 right-4 rounded-lg bg-card px-4 py-3 text-center text-sm font-semibold text-primary shadow-soft hover:bg-muted">Otevřít mapu – Grohova 14/16, Brno</a>
             </div>
 
             {/* Praktické informace */}
-            <div className="bg-white rounded-2xl shadow-medium p-8">
+            <div className="bg-card rounded-2xl shadow-medium p-8">
               <h3 className="text-2xl font-bold text-foreground mb-6">Praktické informace</h3>
               <div className="space-y-5">
                 <div className="flex items-start gap-4">
@@ -158,7 +157,16 @@ const Index = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground">Parkování</h4>
-                    <p className="text-muted-foreground">Parkování možné v okolí Katolického domu, který se zároveň nachází 3min od vlakové zastávky.</p>
+                    <p className="text-muted-foreground">Parkování je možné v sobotu zdarma v okolí ulice Grohova.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Clock className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">Registrace</h4>
+                    <p className="text-muted-foreground">Bude možná od 9:00 hodin. V 10:00 začíná program.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -172,20 +180,20 @@ const Index = () => {
                 </div>
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <Heart className="w-5 h-5 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-foreground">Program pro děti</h4>
-                    <p className="text-muted-foreground">Zajištěn dětský program po dobu oblastního setkání, nutné děti předem registrovat.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <Church className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <h4 className="font-semibold text-foreground">Mše svatá</h4>
                     <p className="text-muted-foreground">Během setkání budeme slavit společnou mši svatou.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                    <Heart className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-foreground">Ostatní</h4>
+                    <p className="text-muted-foreground">Program pro děti tentokrát není zajištěn.</p>
                   </div>
                 </div>
               </div>
@@ -252,7 +260,7 @@ const Index = () => {
       </section>
 
       {/* Co je oblastní setkání */}
-      <section id="o-nas" className="py-16 md:py-24 bg-[#F5E6E0]">
+      <section id="o-nas" className="py-16 md:py-24 bg-section-soft">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">
@@ -277,7 +285,7 @@ const Index = () => {
       </section>
 
       {/* Video */}
-      <section id="video" className="py-16 md:py-24 bg-[#E8DDD8]">
+      <section id="video" className="py-16 md:py-24 bg-section-alt">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
@@ -312,29 +320,11 @@ const Index = () => {
               Stáhněte si materiály k akci a pomozte nám s propagací oblastního setkání
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-primary/90"
-                onClick={() => window.open('https://drive.google.com/file/d/13BN8bMNmZS8d50doNyPgbiAla4hcLrm8/view?usp=sharing', '_blank')}
-              >
-                <FileImage className="mr-2" size={20} />
-                Plakát
-              </Button>
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-primary/90"
-                onClick={() => window.open('https://drive.google.com/file/d/1u76vmYfGxquC53AyHy6A_GaZyqC0Ji2L/view?usp=sharing', '_blank')}
-              >
-                <FaInstagram className="mr-2" size={20} />
-                Instagram
-              </Button>
-              <Button 
-                size="lg" 
-                className="bg-primary hover:bg-primary/90"
-                onClick={() => window.open('https://drive.google.com/file/d/11Tk0F6LKjblnP1Vin6cE4Ef385VYhBlw/view?usp=sharing', '_blank')}
-              >
-                <FaFacebook className="mr-2" size={20} />
-                Facebook
+              <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
+                <a href={letakAsset.url} target="_blank" rel="noopener noreferrer">
+                  <FileImage className="mr-2" size={20} />
+                  Plakát
+                </a>
               </Button>
             </div>
           </div>
@@ -342,7 +332,7 @@ const Index = () => {
       </section>
 
       {/* Kontakt a podpora */}
-      <section id="kontakt" className="py-16 md:py-24 bg-[#F0EBE8]">
+      <section id="kontakt" className="py-16 md:py-24 bg-section-alt">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
             {/* Kontakt */}
@@ -379,19 +369,19 @@ const Index = () => {
               <h2 className="text-3xl font-bold text-foreground mb-6">
                 Podpořte nás
               </h2>
-              <div className="bg-white rounded-xl p-6 space-y-4 shadow-sm">
+              <div className="bg-card rounded-xl p-6 space-y-4 shadow-sm">
                 <div>
                   <p className="text-sm text-muted-foreground mb-1">Číslo účtu:</p>
                   <p className="text-2xl font-bold text-foreground">2701934227/2010</p>
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground mb-1">Variabilní symbol:</p>
-                  <p className="text-xl font-semibold text-foreground">2802</p>
+                  <p className="text-xl font-semibold text-foreground">2702</p>
                 </div>
                 <div className="pt-4 flex justify-center">
                   <div className="bg-muted/30 p-6 rounded-lg">
                     <img 
-                      src={qrKodImage} 
+                      src={qrKodAsset.url} 
                       alt="QR kód pro platbu" 
                       className="w-56 h-56"
                     />
