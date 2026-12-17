@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, Heart, MapPin, Clock, Flame, Handshake, Car, Coffee, Church, Music, BookOpen, MessageSquare, Sparkles, FileImage } from "lucide-react";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 const Index = () => {
@@ -319,6 +320,18 @@ const Index = () => {
                 <a href="/downloads/plakat-cho-brno-2027.pdf" target="_blank" rel="noopener noreferrer">
                   <FileImage className="mr-2" size={20} />
                   Plakát
+                </a>
+              </Button>
+              <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
+                <a href="/downloads/plakat-cho-brno-2027-instagram.jpg" target="_blank" rel="noopener noreferrer">
+                  <FaInstagram className="mr-2" size={20} />
+                  Instagram
+                </a>
+              </Button>
+              <Button size="lg" className="bg-primary hover:bg-primary/90" asChild>
+                <a href="/downloads/plakat-cho-brno-2027-facebook.jpg" target="_blank" rel="noopener noreferrer">
+                  <FaFacebook className="mr-2" size={20} />
+                  Facebook
                 </a>
               </Button>
             </div>
